@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FURNITURE 3D CATALOG PRO - Plataforma empresarial de catálogo de muebles con visualización 3D en tiempo real. Desarrollado por Lerwinson Mendoza." />
+  <meta name="author" content="Lerwinson Mendoza" />
+  <title>FURNITURE 3D CATALOG PRO</title>
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23001F4D'/%3E%3Cpath d='M22 40h56v8H22zM26 48h6v22h-6zM68 48h6v22h-6zM22 34a6 6 0 016-6h44a6 6 0 016 6v6H22z' fill='%230066FF'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CDN (runs in the browser, no build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            electric: '#0066FF',
+            'electric-soft': '#3D8BFF',
+            navy: '#001F4D',
+            'navy-deep': '#001233',
+            ink: '#000000',
+          },
+          fontFamily: {
+            sans: ['Sora', 'system-ui', 'sans-serif'],
+            display: ['Sora', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            glow: '0 0 30px rgba(0,102,255,0.35)',
+            'glow-sm': '0 0 14px rgba(0,102,255,0.25)',
+          },
+          keyframes: {
+            floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' } },
+            shimmer: { '100%': { transform: 'translateX(100%)' } },
+            'fade-up': { '0%': { opacity: 0, transform: 'translateY(12px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          },
+          animation: {
+            floaty: 'floaty 5s ease-in-out infinite',
+            'fade-up': 'fade-up .5s ease both',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="./src/styles.css" />
+
+  <!-- Import map so ES modules can `import * as THREE from 'three'` at runtime -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body class="bg-navy-deep text-slate-100 font-sans antialiased selection:bg-electric/40">
+
+  <!-- Animated background layers -->
+  <div class="fixed inset-0 -z-10 bg-gradient-to-br from-navy-deep via-navy to-black"></div>
+  <div class="fixed inset-0 -z-10 opacity-40 bg-grid"></div>
+  <div class="fixed -top-40 -left-40 -z-10 h-[36rem] w-[36rem] rounded-full bg-electric/20 blur-[120px]"></div>
+  <div class="fixed -bottom-40 -right-40 -z-10 h-[36rem] w-[36rem] rounded-full bg-electric/10 blur-[140px]"></div>
+
+  <!-- App mounts here -->
+  <div id="app" class="min-h-screen"></div>
+
+  <!-- Splash while modules load -->
+  <div id="splash" class="fixed inset-0 z-[100] grid place-items-center bg-navy-deep">
+    <div class="text-center">
+      <div class="mx-auto mb-5 h-16 w-16 animate-floaty rounded-2xl bg-gradient-to-br from-electric to-navy shadow-glow grid place-items-center">
+        <svg viewBox="0 0 100 100" class="h-9 w-9"><path d="M22 40h56v8H22zM26 48h6v22h-6zM68 48h6v22h-6zM22 34a6 6 0 016-6h44a6 6 0 016 6v6H22z" fill="#fff"/></svg>
+      </div>
+      <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white to-electric-soft bg-clip-text text-transparent">FURNITURE 3D CATALOG PRO</h1>
+      <p class="mt-2 text-sm text-slate-400">Cargando plataforma…</p>
+      <div class="mx-auto mt-5 h-1 w-48 overflow-hidden rounded-full bg-white/10">
+        <div class="h-full w-1/3 animate-[shimmer_1.2s_infinite] bg-electric"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toasts" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-3"></div>
+
+  <!-- Modal container -->
+  <div id="modal-root"></div>
+
+  <!-- Entry point -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
